@@ -1,8 +1,9 @@
 -- VoxSeas Utils v0.01 --
-local ws, plrs, reps
+local ws, plrs, reps, tws
 ws = game:GetService("Workspace")
 plrs = game:GetService("Players")
 reps = game:GetService("ReplicatedStorage")
+tws = game:GetService("TweenService")
 
 repeat task.wait() until game:IsLoaded() or _G.skipLoad
 
@@ -32,6 +33,13 @@ function rcv_nearby_enm()
       end
     end out = t.n
   end return out
+end
+
+function create_tw(t)
+  local hrp, hmoid = rcv_hrp(plr), rcv_hmoid(plr)
+  if hrp and hmoid and hmoid.Health > 0 then
+    return tws:Create(hrp, TweenInfo.new((t - hrp.Position).magnitude / 150), {CFrame = CFrame.new(t)})
+  end
 end
 
 vars.gun = {
