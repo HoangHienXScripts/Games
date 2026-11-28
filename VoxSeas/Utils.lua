@@ -4,6 +4,8 @@ ws = game:GetService("Workspace")
 plrs = game:GetService("Players")
 reps = game:GetService("ReplicatedStorage")
 
+repeat task.wait() until game:IsLoaded() or _G.skipLoad
+
 local vars, module, plr
 vars = {}
 module = {}
