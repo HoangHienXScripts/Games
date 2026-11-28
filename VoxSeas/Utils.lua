@@ -25,7 +25,7 @@ function rcv_nearby_enm()
     local t = {n = nil, m = math.huge}
     for _, enm in pairs(enms:GetChildren()) do
       if enm and enm:IsA("Model") and rcv_hrp(plr) and enm:GetAttribute("Render") ~= false then
-        local dst = (rcv_hrp(plr).Position - rcv_hrp(enm).Position).magnitude
+        local dst = (rcv_hrp(plr).Position - model_pos(enm)).magnitude
         if dst < t.m then t.m = dst
           t.n = enm
         end
