@@ -59,5 +59,19 @@ vars.gun = {
   end
 end
 
+vars.tween = {
+  current = nil
+} module.tween = function(pos)
+  if pos and typeof(pos):lower() == "vector3" then
+    if not vars.tween.current then
+      vars.tween.current = create_tw(pos)
+      local current = vars.tween.current
+      current:Play()
+      current.Completed:Wait()
+      vars.tween.current = nil
+    end
+  end
+end
+
 print("[HHxScripts: Utils loaded.]")
 return module, vars
