@@ -51,4 +51,5 @@ vars.gun = {
   end
 end
 
+print("[HHxScripts: Utils loaded.]")
 return module, vars
