@@ -26,10 +26,10 @@ vars.gun = {
       if utils and type(utils) == "table" and utils.firegun then
         utils.firegun()
       end
-    end)) ui.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
+    end)) ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
   else
     exit_cnt("auto_firegun")
-    ui.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
+    ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
   end vars.gun.auto = not vars.gun.auto
 end)
 
