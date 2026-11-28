@@ -6,7 +6,7 @@ rs = game:GetService("RunService")
 
 local vars
 vars = {
-  version = "v0.01",
+  version = "0.02",
   btns = {},
   cons = {}
 }
@@ -27,10 +27,29 @@ vars.gun = {
         utils.firegun()
       end
     end)) ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
+    ui.ntfc("Enemy must be in range!")
   else
     exit_cnt("auto_firegun")
     ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
+    ui.ntfc("Great...")
   end vars.gun.auto = not vars.gun.auto
 end)
 
-print("[VoxSeas Script by HHxScripts, "..vars.version.."]")
+vars.btns.teleport_label = ui.add_label(fox"Teleport")
+
+vars.tp = {
+  locations = {
+    ["Weapon Dealer"] = {33.9, 23.8, 405.9}
+  }, is_tp = false
+} vars.btns.to_shop = ui.add_button("To Shop", function()
+  local btn, itp = vars.btns.to_shop, vars.tp.is_tp
+  if not itp then vars.tp.is_tp = true
+    ui.ntfc("Tweening...")
+    utils.tween(Vector3.new(table.unpack(vars.tp.locations["Weapon Dealer"])))
+    vars.tp.is_tp = false
+  else
+    ui.ntfc("Wait...")
+  end
+end)
+
+ui.ntfc("Version: "..vars.version..", Dev by HHxScripts")
