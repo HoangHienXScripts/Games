@@ -6,7 +6,7 @@ rs = game:GetService("RunService")
 
 local vars
 vars = {
-  version = "0.02",
+  version = "0.04",
   btns = {},
   cons = {}
 }
@@ -50,56 +50,63 @@ vars.tp = {
 vars.btns.to_recpos = ui.add_button("Recommended Quest", function()
   local btn, itp, nps = vars.btns.to_recpos, vars.tp.is_tp, vars.tp.locations["NPC"]("lvl")
   if nps and not itp then
-    ui.ntfc("Tweening...")
+    ui.ntfc("Tweening to Leveling Quest")
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...") twcl()
+    ui.ntfc("Canceling, Wait...") twcl()
   end
 end)
 
 vars.btns.to_islpos = ui.add_button("Island Quest", function()
   local btn, itp, nps = vars.btns.to_islpos, vars.tp.is_tp, vars.tp.locations["NPC"]("stb")
   if nps and not itp then vars.tp.is_tp = true
-    ui.ntfc("Tweening...")
+    ui.ntfc("Tweening to this Island Quest")
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...") twcl()
+    ui.ntfc("Canceling, Wait...") twcl()
   end
 end)
 
-vars.btns.to_enmpos = ui.add_button("Enemy Quest", function()
+vars.btns.to_enmpos = ui.add_button("Farm Area", function()
   local btn, itp, nps = vars.btns.to_enmpos, vars.tp.is_tp, vars.tp.locations["NPC"]("enm")
   if nps and not itp then vars.tp.is_tp = true
-    ui.ntfc("Tweening...")
+    ui.ntfc("Tweening to Farm Area")
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...") twcl()
+    ui.ntfc("Canceling, Wait...") twcl()
   end
 end)
 
-vars.btns.to_fruit = ui.add_button("Fruit: ?", function()
+vars.btns.to_fruit = ui.add_button("Get Fruit", function()
   local btn, itp, nps = vars.btns.to_fruit, vars.tp.is_tp, vars.tp.locations["Fruit"]()
   if nps and not itp then vars.tp.is_tp = true
-    ui.ntfc("Tweening...")
+    ui.ntfc("Tweening to Fruit")
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...") twcl()
+    ui.ntfc("Canceling, Wait...") twcl()
   end
 end)
 
-vars.btns.to_shop = ui.add_button("Starter Shop", function()
-  local btn, itp = vars.btns.to_shop, vars.tp.is_tp
-  if not itp then vars.tp.is_tp = true
-    ui.ntfc("Tweening...")
-    utils.tween(Vector3.new(table.unpack(vars.tp.locations["Weapon Dealer"])))
-    vars.tp.is_tp = false
-  else
-    ui.ntfc("Wait...") twcl()
+vars.btns.tpbtn_count = 0
+for location_nme, i4f in next, vars.tp.locations do
+  if i4f and type(i4f) == "table" and type(i4f[1]) == "number" then
+    vars.btns.tpbtn_count += 1
+    vars.btns["to_location_"..tostring(vars.btns.tpbtn_count)] = ui.add_button(location_nme, function()
+      local btn, itp = vars.btns["to_location_"..tostring(vars.btns.tpbtn_count)], vars.tp.is_tp
+      if not itp then vars.tp.is_tp = true
+        ui.ntfc("Tweening to "..location_nme)
+        utils.tween()
+        vars.tp.is_tp = false
+      else
+        ui.ntfc("Canceling, Wait...") twcl()
+      end
+    end)
   end
-end)
+end
 
 ui.ntfc("Version: "..vars.version..", Dev by HHxScripts")
+ui.ntfc("Hiiii "..utils_v.plr_name.."...")
