@@ -131,5 +131,29 @@ module.fruitpos = function()
   return out
 end
 
+vars.safe = {
+  farm = nil
+} module.safe_farm = function(m)
+  local hrp = rcv_hrp(plr)
+  if hrp then if m and type(m) == "string" then
+    if m == "create" then
+      vars.safe.farm = Instance.new("Part", ws)
+      local part, pos = vars.safe.farm, hrp.Position
+      part.Anchored = true
+      part.CanCollide = true
+      part.Transparency = 0.85
+      part.Material = Enum.Material.Neon
+      part.Position = hrp.Position + Vector3.new(0, 145, 0)
+      part.Size = Vector3.new(10, 1, 10)
+      task.wait(0.5) module.tween(part.Position + Vector3.new(0, 2, 0))
+    elseif m == "clear" then
+      if vars.safe.farm then
+        vars.safe.farm:Destroy()
+        vars.safe.farm = nil
+      end
+    end
+  end end
+end
+
 print("[HHxScripts: Utils loaded.]")
 return module, vars
