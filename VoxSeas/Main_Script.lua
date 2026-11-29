@@ -41,6 +41,7 @@ vars.btns.teleport_label = ui.add_label(fox"Teleport")
 vars.tp = {
   locations = {
     ["Weapon Dealer"] = {33.9, 23.8, 405.9},
+    ["Gacha"] = {-1860, 19, -5347},
     ["NPC"] = utils.npcquest,
     ["Fruit"] = utils.fruitpos
   }, is_tp = false
