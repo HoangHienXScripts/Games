@@ -50,6 +50,13 @@ function island()
   end return out
 end
 
+module.exec_ifo = function()
+  local idte = identifyexecutor
+  if idte and type(idte) == "function" then idte = idte()
+  else idte = "Unknown"
+  end return idte
+end
+
 vars.gun = {
   call = false, delay = 0.1
 } module.firegun = function(gun_name)
