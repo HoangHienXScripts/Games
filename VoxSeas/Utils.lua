@@ -36,6 +36,14 @@ function rcv_nearby_enm()
   end return out
 end
 
+function rcv_random_str()
+  local keys, out = "abcdefgh12345678", ""
+  for idx = 1, #keys do
+    local rdv = math.random(1, #keys)
+    out = out..keys:sub(rdv, rdv)
+  end return out
+end
+
 function create_tw(t)
   local hrp, hmoid = rcv_hrp(plr), rcv_hmoid(plr)
   if hrp and hmoid and hmoid.Health > 0 then
@@ -75,15 +83,25 @@ vars.gun = {
 end
 
 vars.tween = {
-  current = nil
+  current = nil, obj = nil
 } module.tween = function(pos)
-  if pos and typeof(pos):lower() == "vector3" then
+  local hrp, rdstr = rcv_hrp(plr), rcv_random_str()
+  if hrp and pos and typeof(pos):lower() == "vector3" then
     if not vars.tween.current then
       vars.tween.current = create_tw(pos)
+      vars.tween.obj = hrp
       local current = vars.tween.current
-      current:Play()
+      if not hrp:FindFirstChild("_F"..rdstr) then
+        local flt = Instance.new("BodyVelocity", hrp)
+        flt.Name = "_F"..rdstr
+        flt.Velocity = Vector3.new(0, 0, 0)
+        flt.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+      end current:Play()
       current.Completed:Wait()
       vars.tween.current = nil
+      if hrp:FindFirstChild("_F"..rdstr) then
+        hrp["_F"..rdstr]:Destroy()
+      end
     end
   end
 end
