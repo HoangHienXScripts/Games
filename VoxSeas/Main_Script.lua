@@ -13,7 +13,7 @@ vars = {
 
 function fox(n) return "HHxScripts - "..n end
 function new_cnt(n, t) if not vars.cons[n] then vars.cons[n] = t end end
-function exit_cnt(n) if vars.cons[n] then for idx = 1, #vars.cons do if vars.cons[n] then vars.cons[n]:Disconnect() vars.cons[n] = nil end end end end
+function exit_cnt(n) local found = false for idx, _ in next, vars.cons do if idx == n then vars.cons[idx]:Disconnect() vars.cons[idx] = nil found = true break end end if found then found = "[-]: disconnect successful." else found = "[!]: name mismatch." end return found end
 function twcl() if utils_v.tween.current then utils_v.tween.current:Cancel() end end
 
 vars.btns.main_label = ui.add_label(fox"Main")
