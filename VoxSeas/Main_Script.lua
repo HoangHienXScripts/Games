@@ -1,7 +1,7 @@
 -- VoxSeas --
 local ui, utils, rs
 ui = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScripts/Modules/refs/heads/main/btns_list.lua"))()
-utils = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/VoxSeas/Utils.lua"))()
+utils, utils_v = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/VoxSeas/Utils.lua"))()
 rs = game:GetService("RunService")
 
 local vars
@@ -13,7 +13,8 @@ vars = {
 
 function fox(n) return "HHxScripts - "..n end
 function new_cnt(n, t) if not vars.cons[n] then vars.cons[n] = t end end
-function exit_cnt(n) if vars.cons[n] then vars.cons[n]:Disconnect() vars.cons[n] = nil end end
+function exit_cnt(n) if vars.cons[n] then for idx = 1, #vars.cons do if vars.cons[n] then vars.cons[n]:Disconnect() vars.cons[n] = nil end end end end
+function twcl() if utils_v.tween.current then utils_v.tween.current:Cancel() end end
 
 vars.btns.main_label = ui.add_label(fox"Main")
 
@@ -52,7 +53,7 @@ vars.btns.to_recpos = ui.add_button("Recommended Quest", function()
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...")
+    ui.ntfc("Wait...") twcl()
   end
 end)
 
@@ -63,7 +64,7 @@ vars.btns.to_islpos = ui.add_button("Island Quest", function()
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...")
+    ui.ntfc("Wait...") twcl()
   end
 end)
 
@@ -74,7 +75,7 @@ vars.btns.to_enmpos = ui.add_button("Enemy Quest", function()
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...")
+    ui.ntfc("Wait...") twcl()
   end
 end)
 
@@ -85,7 +86,7 @@ vars.btns.to_fruit = ui.add_button("Fruit: ?", function()
     utils.tween(nps)
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...")
+    ui.ntfc("Wait...") twcl()
   end
 end)
 
@@ -96,7 +97,7 @@ vars.btns.to_shop = ui.add_button("Starter Shop", function()
     utils.tween(Vector3.new(table.unpack(vars.tp.locations["Weapon Dealer"])))
     vars.tp.is_tp = false
   else
-    ui.ntfc("Wait...")
+    ui.ntfc("Wait...") twcl()
   end
 end)
 
