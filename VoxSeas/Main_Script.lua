@@ -108,5 +108,5 @@ for location_nme, i4f in next, vars.tp.locations do
   end
 end
 
+ui.ntfc("Executor: "..utils.exec_ifo())
 ui.ntfc("Version: "..vars.version..", Dev by HHxScripts")
-ui.ntfc("Hiiii "..utils_v.plr_name.."...")
