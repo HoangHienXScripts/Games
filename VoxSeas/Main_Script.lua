@@ -39,9 +39,57 @@ vars.btns.teleport_label = ui.add_label(fox"Teleport")
 
 vars.tp = {
   locations = {
-    ["Weapon Dealer"] = {33.9, 23.8, 405.9}
+    ["Weapon Dealer"] = {33.9, 23.8, 405.9},
+    ["NPC"] = utils.npcquest,
+    ["Fruit"] = utils.fruitpos
   }, is_tp = false
-} vars.btns.to_shop = ui.add_button("To Shop", function()
+}
+
+vars.btns.to_recpos = ui.add_button("Recommended Quest", function()
+  local btn, itp, nps = vars.btns.to_recpos, vars.tp.is_tp, vars.tp.locations["NPC"]("lvl")
+  if nps and not itp then
+    ui.ntfc("Tweening...")
+    utils.tween(nps)
+    vars.tp.is_tp = false
+  else
+    ui.ntfc("Wait...")
+  end
+end)
+
+vars.btns.to_islpos = ui.add_button("Island Quest", function()
+  local btn, itp, nps = vars.btns.to_islpos, vars.tp.is_tp, vars.tp.locations["NPC"]("stb")
+  if nps and not itp then vars.tp.is_tp = true
+    ui.ntfc("Tweening...")
+    utils.tween(nps)
+    vars.tp.is_tp = false
+  else
+    ui.ntfc("Wait...")
+  end
+end)
+
+vars.btns.to_enmpos = ui.add_button("Enemy Quest", function()
+  local btn, itp, nps = vars.btns.to_enmpos, vars.tp.is_tp, vars.tp.locations["NPC"]("enm")
+  if nps and not itp then vars.tp.is_tp = true
+    ui.ntfc("Tweening...")
+    utils.tween(nps)
+    vars.tp.is_tp = false
+  else
+    ui.ntfc("Wait...")
+  end
+end)
+
+vars.btns.to_fruit = ui.add_button("Fruit: ?", function()
+  local btn, itp, nps = vars.btns.to_fruit, vars.tp.is_tp, vars.tp.locations["Fruit"]()
+  if nps and not itp then vars.tp.is_tp = true
+    ui.ntfc("Tweening...")
+    utils.tween(nps)
+    vars.tp.is_tp = false
+  else
+    ui.ntfc("Wait...")
+  end
+end)
+
+vars.btns.to_shop = ui.add_button("Starter Shop", function()
   local btn, itp = vars.btns.to_shop, vars.tp.is_tp
   if not itp then vars.tp.is_tp = true
     ui.ntfc("Tweening...")
