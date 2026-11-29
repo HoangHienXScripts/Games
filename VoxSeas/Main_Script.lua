@@ -99,7 +99,7 @@ for location_nme, i4f in next, vars.tp.locations do
       local btn, itp = vars.btns["to_location_"..tostring(vars.btns.tpbtn_count)], vars.tp.is_tp
       if not itp then vars.tp.is_tp = true
         ui.ntfc("Tweening to "..location_nme)
-        utils.tween()
+        utils.tween(Vector3.new(table.unpack(i4f)))
         vars.tp.is_tp = false
       else
         ui.ntfc("Canceling, Wait...") twcl()
