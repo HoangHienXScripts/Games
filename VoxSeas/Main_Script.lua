@@ -14,7 +14,7 @@ vars = {
 function fox(n) return "HHxScripts - "..n end
 function new_cnt(n, t) if not vars.cons[n] then vars.cons[n] = t end end
 function exit_cnt(n) local found = false for idx, _ in next, vars.cons do if idx == n then vars.cons[idx]:Disconnect() vars.cons[idx] = nil found = true break end end if found then found = "[-]: disconnect successful." else found = "[!]: name mismatch." end return found end
-function twcl() if utils_v.tween.current then utils_v.tween.current:Cancel() end end
+function twcl() if utils_v.tween.current then utils_v.tween.current:Cancel() if utils_v.tween.obj then local bv = utils_v.tween.obj:FindFirstChildOfClass("BodyVelocity") if bv and bv.Name:lower():match("_f") then bv:Destroy() end end end end
 
 vars.btns.main_label = ui.add_label(fox"Main")
 
@@ -34,6 +34,16 @@ vars.gun = {
     ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
     ui.ntfc("Great...")
   end vars.gun.auto = not vars.gun.auto
+end)
+
+vars.safe_spot = false
+vars.btns.safe_spot = ui.add_button("Safe Farm [OFF]", function()
+  local btn, itp, prset = vars.btns.safe_spot, vars.safe_spot, "Safe Farm [ST]"
+  if utils and utils.safe_farm and not itp then ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
+    utils.safe_farm("create")
+  else ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
+    utils.safe_farm("clear")
+  end vars.safe_spot = not vars.safe_spot
 end)
 
 vars.btns.teleport_label = ui.add_label(fox"Teleport")
