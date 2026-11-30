@@ -58,11 +58,35 @@ function island()
   end return out
 end
 
+function set_data(n, v)
+  local stsd, v = reps.NetworkInstances.RemoteEvents:FindFirstChild("SettingsData"), tostring(v) or "false"
+  if stsd and stsd:IsA("RemoteEvent") then
+    stsd:FireServer("NewValue", n, ({["false"] = 1, ["true"] = 2})[v])
+  end
+end
+
+function item_mastery()
+  local ahd = plr.PlayerGui.ScreenGuis.MainUI:FindFirstChild("AbilityHUD")
+  if ahd and ahd:FindFirstChild("MasteryBackground") then
+    return tonumber(ahd.MasteryBackground.Level.Text) or 0
+  end
+end
+
+function rcv_user_stats(t)
+  local eds = reps.NetworkInstances.RemoteFunctions:FindFirstChild("Elysium_DataStore")
+  if eds then return eds:InvokeServer("FetchData", t, {"Statistics"}) end
+end
+
 module.exec_ifo = function()
   local idte = identifyexecutor
   if idte and type(idte) == "function" then idte = idte()
   else idte = "Unknown"
   end return idte
+end
+
+module.randomfruit = function()
+  local fg = reps.NetworkInstances.RemoteFunctions:FindFirstChild("FruitGacha")
+  if fg then fg:InvokeServer("Spin") end
 end
 
 vars.gun = {
@@ -84,7 +108,7 @@ end
 
 vars.tween = {
   current = nil, obj = nil
-} module.tween = function(pos)
+} module.tween = function(pos, fi, ...)
   local hrp, rdstr = rcv_hrp(plr), rcv_random_str()
   if hrp and pos and typeof(pos):lower() == "vector3" then
     if not vars.tween.current then
@@ -98,7 +122,9 @@ vars.tween = {
         flt.MaxForce = Vector3.new(9e9, 9e9, 9e9)
       end current:Play()
       current.Completed:Wait()
-      vars.tween.current = nil
+      if fi and type(fi) == "function" then
+        fi(...)
+      end vars.tween.current = nil
       if hrp:FindFirstChild("_F"..rdstr) then
         hrp["_F"..rdstr]:Destroy()
       end
@@ -155,5 +181,6 @@ vars.safe = {
   end end
 end
 
+set_data("AutoRepeatQuest", true)
 print("[HHxScripts: Utils loaded.]")
 return module, vars
