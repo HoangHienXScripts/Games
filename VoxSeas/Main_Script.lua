@@ -83,8 +83,12 @@ vars.btns.to_enmpos = ui.add_button("Farm Area", function()
   local btn, itp, nps = vars.btns.to_enmpos, vars.tp.is_tp, vars.tp.locations["NPC"]("enm")
   if nps and not itp then vars.tp.is_tp = true
     ui.ntfc("Tweening to Farm Area")
-    utils.tween(nps)
-    vars.tp.is_tp = false
+    utils.tween(nps, function()
+      local nitp = vars.safe_spot
+      if nitp then utils.safe_farm("clear") end
+      task.wait(0.05) utils.safe_farm("create") vars.safe_spot = true
+      ui.btn.new_text(vars.btns.safe_spot, "Safe Farm [ON]", {0, 1, 0})
+    end) vars.tp.is_tp = false
   else
     ui.ntfc("Canceling, Wait...") twcl()
   end
