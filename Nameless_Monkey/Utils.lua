@@ -49,10 +49,9 @@ end
 
 module.tp_prey = function()
   local hrp, prey = rcv_hrp(plr), rcv_nearby_prey()
-  if hrp and prey then
-    local phrp = rcv_hrp(prey)
+  if hrp and prey then local phrp = rcv_hrp(prey)
     if phrp then
-      hrp.CFrame = phrp.CFrame * CFrame.new()
+      hrp.CFrame = phrp.CFrame * CFrame.new(0, 0, 3.5)
     end
   end
 end
