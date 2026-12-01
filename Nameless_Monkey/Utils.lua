@@ -1,7 +1,8 @@
 -- Nameless_Monkey Utils v0.1 --
-local ws, plrs
+local ws, plrs, reps
 ws = game:GetService("Workspace")
 plrs = game:GetService("Players")
+reps = game:GetService("ReplicatedStorage")
 
 local vars, module, plr
 vars = {}
@@ -11,7 +12,19 @@ plr = plrs.LocalPlayer
 function atb(t, n) return t:GetAttribute(n) end
 function model_pos(t) return t:GetBoundingBox().Position end
 function rcv_hrp(t) return t and t.Character and t.Character:FindFirstChild("HumanoidRootPart") or t:FindFirstChild("HumanoidRootPart") end
-function is_prey(t) local out = false if atb(t, "MonkeyBody") then out = true end return out end
+function is_role(t, k) local out = false if atb(t, k or "MonkeyBody") then out = true end return out end
+
+function rcv_prompt(t)
+  local descen, out = t and t:GetDescendants(), nil
+  if descen and #descen > 0 then
+    for _, item in pairs(descen) do
+      if item and item:IsA("ProximityPrompt") then
+        out = item
+        break
+      end
+    end
+  end return out
+end
 
 function rcv_monkeys()
   local out = {}
@@ -26,12 +39,12 @@ function rcv_monkeys()
   end return out
 end
 
-function rcv_nearby_prey()
+function rcv_nearby_usr(role)
   local t = {n = nil, m = math.huge}
   for _, usr in pairs(plrs:GetPlayers()) do
     if usr and usr ~= plr and usr.Character and plr.Character then
       local dst = (model_pos(usr.Character) - model_pos(plr.Character)).magnitude
-      if dst < t.m and is_prey(usr.Character) then t.m = dst
+      if dst < t.m and is_role(usr.Character, role) then t.m = dst
         t.n = usr
         break
       end
@@ -50,7 +63,7 @@ function rcv_map()
 end
 
 module.tp_prey = function()
-  local prey = rcv_nearby_prey()
+  local prey = rcv_nearby_usr()
   if prey then local hrp, phrp = rcv_hrp(plr), rcv_hrp(prey)
     if hrp and phrp then
       hrp.CFrame = phrp.CFrame * CFrame.new(0, 0, 3.5)
@@ -58,12 +71,45 @@ module.tp_prey = function()
   end
 end
 
-module.tp_gun = function()
+vars.body = {
+  lastpos = nil, tp = false
+} module.tp_gun = function()
   local hrp, map = rcv_hrp(plr), rcv_map()
   if hrp and map and map:FindFirstChild("Weapons") then
     local item = map.Weapons:GetChildren()
     if item and #item > 0 then
-      hrp.CFrame = CFrame.new(model_pos(item[1]))
+      local prompt = rcv_prompt(item[1])
+      if prompt and not vars.body.tp then vars.body.tp = true
+        vars.body.lastpos = hrp.Position
+        task.wait(0.3) hrp.CFrame = CFrame.new(model_pos(item[1]))
+        task.wait(0.3) fireproximityprompt(prompt)
+        task.wait(0.3) hrp.CFrame = CFrame.new(vars.body.lastpos)
+        task.wait(0.1) vars.body.tp = false
+      end
+    end
+  end
+end
+
+module.silent_aim = function()
+  local hunter = rcv_nearby_usr("Body")
+  if hunter then local hrp, phrp = rcv_hrp(plr), rcv_hrp(hunter)
+    if hrp and phrp then
+      local rmt, dir = reps.Remotes:FindFirstChild("Weapon"), (phrp.Position - hrp.Position).Unit
+      if rmt and dir then
+        rmt:FireServer({Kind = "Use", Origin = hrp.Position, Dir = dir})
+      end
+    end
+  end
+end
+
+vars.hiding_spots = {
+  ["forest"] = {{0, 1000, 0}}
+} module.hiding = function()
+  local hrp, map = rcv_hrp(plr), rcv_map()
+  if hrp and map then local map_name = map.Name:lower():gsub("map_", "")
+    local spots = vars.hiding_spots[map_name]
+    if spots and #spots > 0 then
+      hrp.CFrame = CFrame.new(table.unpack(spots[math.random(1, #spots)]))
     end
   end
 end
