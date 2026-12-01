@@ -110,6 +110,8 @@ vars.hiding_spots = {
     local spots = vars.hiding_spots[map_name]
     if spots and #spots > 0 then
       hrp.CFrame = CFrame.new(table.unpack(spots[math.random(1, #spots)]))
+    else
+      hrp.CFrame = CFrame.new(hrp.Position + Vector3.new(0, 1000, 0))
     end
   end
 end
