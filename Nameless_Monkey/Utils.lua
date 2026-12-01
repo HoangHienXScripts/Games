@@ -12,7 +12,7 @@ plr = plrs.LocalPlayer
 function atb(t, n) return t:GetAttribute(n) end
 function model_pos(t) return t:GetBoundingBox().Position end
 function rcv_hrp(t) return t and t.Character and t.Character:FindFirstChild("HumanoidRootPart") or t:FindFirstChild("HumanoidRootPart") end
-function is_role(t, k) local out = false if atb(t, k or "MonkeyBody") then out = true end return out end
+function is_role(t, k) local out = false if atb(t, k) then out = true end return out end
 
 function rcv_prompt(t)
   local descen, out = t and t:GetDescendants(), nil
@@ -63,7 +63,7 @@ function rcv_map()
 end
 
 module.tp_prey = function()
-  local prey = rcv_nearby_usr()
+  local prey = rcv_nearby_usr("MonkeyBody")
   if prey then local hrp, phrp = rcv_hrp(plr), rcv_hrp(prey)
     if hrp and phrp then
       hrp.CFrame = phrp.CFrame * CFrame.new(0, 0, 3.5)
@@ -103,7 +103,10 @@ module.silent_aim = function()
 end
 
 vars.hiding_spots = {
-  ["forest"] = {{0, 1000, 0}}
+  ["forest"] = {{-234, 10, 4063}},
+  ["maze"] = {{90, 49, 2459}},
+  ["factory"] = {{1106, 51, 3234}},
+  ["backrooms"] = {{294, 51, 3770}}
 } module.hiding = function()
   local hrp, map = rcv_hrp(plr), rcv_map()
   if hrp and map then local map_name = map.Name:lower():gsub("map_", "")
