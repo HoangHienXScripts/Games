@@ -37,11 +37,23 @@ vars.tp = {
   end vars.tp.prey_tp = not vars.tp.prey_tp
 end)
 
+vars.btns.silent_aim = ui.add_button("Shoot Hunter", function()
+  if utils and type(utils) == "table" and utils.silent_aim then
+    utils.silent_aim()
+  end
+end)
+
 vars.btns.tp_label = ui.add_label(fox"Teleport")
 
 vars.btns.tp_gun = ui.add_button("Tp Gun", function()
   if utils and type(utils) == "table" and utils.tp_gun then
     utils.tp_gun()
+  end
+end)
+
+vars.btns.tp_hiding_spot = ui.add_button("Tp Hiding-Spot", function()
+  if utils and type(utils) == "table" and utils.hiding then
+    utils.hiding()
   end
 end)
 
