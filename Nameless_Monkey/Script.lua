@@ -6,6 +6,13 @@ rs = game:GetService("RunService")
 
 repeat task.wait() until game:IsLoaded() or _G.skipLoad
 
+local s_aim = Instance.new("TextButton", ui.scroll.Parent)
+s_aim.Name = "Silent:Aiming_Shoot_#"..tostring(math.random(1000, 9000))
+s_aim.BackgroundTransparency = 0.5
+s_aim.BackgroundColor3 = Color3.new(0, 0, 0)
+s_aim.Position = UDim2.new(0.65, 0, 0.75, 0)
+s_aim.Size = UDim2.new(0.05, 0, 0.1, 0)
+
 local vars, idte
 vars = {
   version = "0.01",
