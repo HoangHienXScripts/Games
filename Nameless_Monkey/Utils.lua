@@ -8,9 +8,10 @@ vars = {}
 module = {}
 plr = plrs.LocalPlayer
 
+function atb(t, n) return t:GetAttribute(n) end
 function model_pos(t) return t:GetBoundingBox().Position end
-function rcv_dst(s, e) return (s, e).magnitude or 0 end
 function rcv_hrp(t) return t and t.Character and t.Character:FindFirstChild("HumanoidRootPart") or t:FindFirstChild("HumanoidRootPart") end
+function is_prey(t) local out = false if atb(t, "MonkeyBody") then out = true end return out end
 
 function rcv_monkeys()
   local out = {}
@@ -28,10 +29,11 @@ end
 function rcv_nearby_prey()
   local t = {n = nil, m = math.huge}
   for _, usr in pairs(plrs:GetPlayers()) do
-    if usr and usr ~= plr and usr.Character and plr.Character and ws:FindFirstChild(usr.Name) then
-      local dst = rcv_dst(model_pos(usr.Character) - model_pos(plr.Character))
-      if dst < t.m and usr.Character:GetAttribute("MonkeyBody") then t.m = dst
+    if usr and usr ~= plr and usr.Character and plr.Character then
+      local dst = (model_pos(usr.Character) - model_pos(plr.Character)).magnitude
+      if dst < t.m and is_prey(usr.Character) then t.m = dst
         t.n = usr
+        break
       end
     end
   end return t.n
@@ -48,9 +50,9 @@ function rcv_map()
 end
 
 module.tp_prey = function()
-  local hrp, prey = rcv_hrp(plr), rcv_nearby_prey()
-  if hrp and prey then local phrp = rcv_hrp(prey)
-    if phrp then
+  local prey = rcv_nearby_prey()
+  if prey then local hrp, phrp = rcv_hrp(plr), rcv_hrp(prey)
+    if hrp and phrp then
       hrp.CFrame = phrp.CFrame * CFrame.new(0, 0, 3.5)
     end
   end
