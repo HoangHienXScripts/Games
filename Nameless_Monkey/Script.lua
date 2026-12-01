@@ -12,6 +12,14 @@ s_aim.BackgroundTransparency = 0.5
 s_aim.BackgroundColor3 = Color3.new(0, 0, 0)
 s_aim.Position = UDim2.new(0.65, 0, 0.75, 0)
 s_aim.Size = UDim2.new(0.05, 0, 0.1, 0)
+s_aim.TextScaled = true
+s_aim.TextSize = 12
+s_aim.TextColor3 = Color3.new(1, 1, 1)
+s_aim.Text = "Shoot"
+s_aim.Font = Enum.Font.Code
+s_aim.Visible = false
+Instance.new("UICorner", s_aim).CornerRadius = UDim.new(0.15, 0)
+s_aim.MouseButton1Click:Connect(utils.silent_aim)
 
 local vars, idte
 vars = {
@@ -44,10 +52,14 @@ vars.tp = {
   end vars.tp.prey_tp = not vars.tp.prey_tp
 end)
 
-vars.btns.silent_aim = ui.add_button("Shoot Hunter", function()
-  if utils and type(utils) == "table" and utils.silent_aim then
-    utils.silent_aim()
-  end
+vars.silent_aim_ui = false
+vars.btns.silent_aim = ui.add_button("Silent Aim [OFF]", function()
+  local btn, itp, prset = vars.btns.silent_aim, vars.silent_aim_ui, "Silent Aim [ST]"
+  if not itp then s_aim.Visible = itp
+    ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
+  else s_aim.Visible = itp
+    ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
+  end vars.silent_aim_ui = not vars.silent_aim_ui
 end)
 
 vars.btns.tp_label = ui.add_label(fox"Teleport")
