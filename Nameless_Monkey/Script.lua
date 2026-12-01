@@ -1,0 +1,49 @@
+-- Nameless_Monkey Script --
+local ui, utils, rs
+ui = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScripts/Modules/refs/heads/main/btns_list.lua"))()
+utils = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/Nameless_Monkey/Utils.lua"))()
+rs = game:GetService("RunService")
+
+repeat task.wait() until game:IsLoaded() or _G.skipLoad
+
+local vars, idte
+vars = {
+  version = "0.01",
+  btns = {},
+  cons = {}
+} idte = identifyexecutor
+
+if idte and type(idte) == "function" then idte = idte()
+else idte = "Unknown"
+end
+
+function fox(n) return "HHxScripts - "..n end
+function new_cnt(n, t) if not vars.cons[n] then vars.cons[n] = rs.Heartbeat:Connect(t) end end
+function exit_cnt(n) if vars.cons[n] then for name, _ in next, vars.cons do if name == n then vars.cons[name]:Disconnect() vars.cons[name] = nil end end end end
+
+vars.btns.main_label = ui.add_label(fox"Main")
+
+vars.tp = {
+  prey_tp = false
+} vars.btns.tp_prey = ui.add_button("Get Prey [OFF]", function()
+  local btn, itp, prset = vars.btns.tp_prey, vars.tp.prey_tp, "Get Prey [ST]"
+  if utils and type(utils) == "table" and utils.tp_prey and not itp then
+    new_cnt("tp_prey", function()
+      utils.tp_prey()
+    end) ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
+  else
+    exit_cnt("tp_prey")
+    ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
+  end vars.tp.prey_tp = not vars.tp.prey_tp
+end)
+
+vars.btns.tp_label = ui.add_label(fox"Teleport")
+
+vars.btns.tp_gun = ui.add_button("Tp Gun", function()
+  if utils and type(utils) == "table" and utils.tp_gun then
+    utils.tp_gun()
+  end
+end)
+
+ui.ntfc("Executor: "..idte)
+ui.ntfc("Version: "..vars.version..", By HHxScripts")
