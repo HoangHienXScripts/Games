@@ -1,2 +1,2 @@
-123456[+]https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/VoxSeas/Script.lua,
-789101[+]https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/Nameless_Monkey/Script.lua,
+104067066727140[+]https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/VoxSeas/Script.lua,
+78203199643918[+]https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/Nameless_Monkey/Script.lua,
