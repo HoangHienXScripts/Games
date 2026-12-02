@@ -62,11 +62,32 @@ function rcv_map()
   end return out
 end
 
+function rcv_unfinished_object()
+  local map, out = rcv_map(), nil
+  if map and map:FindFirstChild("Tasks") then
+    for _, obj in pairs(map:GetChildren()) do
+      if obj and obj:IsA("Model") and not atb(obj, "TaskCompleted") then
+        out = obj
+        break
+      end
+    end
+  end return out
+end
+
 module.tp_prey = function()
   local prey = rcv_nearby_usr("MonkeyBody")
   if prey then local hrp, phrp = rcv_hrp(plr), rcv_hrp(prey)
     if hrp and phrp then
       hrp.CFrame = phrp.CFrame * CFrame.new(0, 0, 3.5)
+    end
+  end
+end
+
+module.tp_objective = function()
+  local obj = rcv_unfinished_object()
+  if obj then local hrp, pos = rcv_hrp(plr), model_pos(obj)
+    if hrp and pos then
+      hrp.CFrame = CFrame.new(pos + Vector3.new(0, -3.5, 0))
     end
   end
 end
