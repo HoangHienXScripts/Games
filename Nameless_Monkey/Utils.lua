@@ -163,7 +163,7 @@ vars.is_fixcam = false
 module.fixcam = function()
   if not vars.is_fixcam then vars.is_fixcam = true
     ws.CurrentCamera:remove() task.wait(0.1)
-    repeat task.wait() until plr.Character ~= nil
+    --repeat task.wait() until plr.Character ~= nil
     ws.CurrentCamera.CameraSubject = plr.Character:FindFirstChildWhichIsA("Humanoid")
     ws.CurrentCamera.CameraType = "Custom"
     plr.CameraMinZoomDistance = 0.5
@@ -187,6 +187,28 @@ vars.hiding_spots = {
       hrp.CFrame = CFrame.new(table.unpack(spots[math.random(1, #spots)]))
     else
       hrp.CFrame = CFrame.new(hrp.Position + Vector3.new(0, 1000, 0))
+    end
+  end
+end
+
+vars.auto_hiding = {
+  is_hiding = false, last_pos = nil
+} module.auto_hiding = function()
+  local hunter = rcv_nearby_usr("Body")
+  if hunter then local hrp, phrp = rcv_hrp(plr), rcv_hrp(hunter)
+    if hrp and phrp then
+      local dst = (hrp.Position - phrp.Position).magnitude
+      if dst and dst <= 25 then
+        if not vars.auto_hiding.is_hiding then vars.auto_hiding.is_hiding = true
+          vars.auto_hiding.last_pos = hrp.Position
+          task.wait(0.5) module.hiding()
+        end
+      else
+        if vars.auto_hiding.is_hiding and vars.auto_hiding.last_pos then
+          vars.auto_hiding.is_hiding = false
+          hrp.CFrame = CFrame.new(vars.auto_hiding.last_pos)
+        end
+      end return dst or 0
     end
   end
 end
