@@ -65,7 +65,7 @@ end
 function rcv_unfinished_object()
   local map, out = rcv_map(), nil
   if map and map:FindFirstChild("Tasks") then
-    for _, obj in pairs(map:GetChildren()) do
+    for _, obj in pairs(map.Tasks:GetChildren()) do
       if obj and obj:IsA("Model") and not atb(obj, "TaskCompleted") then
         out = obj
         break
@@ -148,7 +148,7 @@ module.tp_flashback = function(max_dst)
       pnt.Position = hrp.Position
       vars.flashback_pnt = pnt
     end local dst = (hrp.Position - vars.flashback_tp).magnitude >= max_dst
-    if dst then hrp.CFrame = CFrame.new(vars.flashback_tp) end
+    if dst then hrp.CFrame = CFrame.new(vars.flashback_tp) end return dst or 0
   end
 end
 
