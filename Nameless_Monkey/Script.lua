@@ -23,7 +23,7 @@ s_aim.MouseButton1Click:Connect(utils.silent_aim)
 
 local vars, idte
 vars = {
-  version = "0.01",
+  version = "0.12",
   btns = {},
   cons = {}
 } idte = identifyexecutor
@@ -123,6 +123,10 @@ vars.btns.tp_hiding_spot = ui.add_button("Tp Hiding-Spot", function()
     utils.hiding()
   end
 end)
+
+vars.btns.sc_label = ui.add_label(fox"Settings")
+
+vars.btns.fixcam = ui.add_button("Fix Cam", utils.fixcam)
 
 ui.ntfc("Executor: "..idte)
 ui.ntfc("Version: "..vars.version..", By HHxScripts")
