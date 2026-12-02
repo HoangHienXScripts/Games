@@ -52,6 +52,21 @@ vars.tp = {
   end vars.tp.prey_tp = not vars.tp.prey_tp
 end)
 
+vars.tp.troll = false
+vars.btns.tp_troll = ui.add_button("Flashback Tp [OFF]", function()
+  local btn, itp, prset = vars.btns.tp_troll, vars.tp.troll, "Flashback Tp [ST]"
+  if utils and type(utils) == "table" and utils.tp_flashback and not itp then
+    new_cnt("tp_flashback_trolling", function()
+      utils.tp_flashback(125)
+    end) ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
+  else
+    exit_cnt("tp_flashback_trolling")
+    if utils and type(utils) == "table" and utils.clear_flashback then
+      utils.clear_flashback()
+    end ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
+  end vars.tp.troll = not vars.tp.troll
+end)
+
 vars.silent_aim_ui = false
 vars.btns.silent_aim = ui.add_button("Silent Aim [OFF]", function()
   local btn, itp, prset = vars.btns.silent_aim, vars.silent_aim_ui, "Silent Aim [ST]"
@@ -64,9 +79,27 @@ end)
 
 vars.btns.tp_label = ui.add_label(fox"Teleport")
 
+vars.btns.tp_prey_single = ui.add_button("Tp Prey", function()
+  if utils and type(utils) == "table" and utils.tp_prey then
+    utils.tp_prey()
+  end
+end)
+
+vars.btns.tp_hunter_single = ui.add_button("Tp Hunter", function()
+  if utils and type(utils) == "table" and utils.tp_hunter then
+    utils.tp_hunter()
+  end
+end)
+
 vars.btns.tp_gun = ui.add_button("Tp Gun", function()
   if utils and type(utils) == "table" and utils.tp_gun then
     utils.tp_gun()
+  end
+end)
+
+vars.btns.tp_objective = ui.add_button("Tp Task", function()
+  if utils and type(utils) == "table" and utils.tp_objective then
+    utils.tp_objective()
   end
 end)
 
