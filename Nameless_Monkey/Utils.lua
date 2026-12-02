@@ -147,8 +147,8 @@ module.tp_flashback = function(max_dst)
       pnt.Size = Vector3.new(0.2, 0.2, 0.2)
       pnt.Position = hrp.Position
       vars.flashback_pnt = pnt
-    end local dst = (hrp.Position - vars.flashback_tp).magnitude >= max_dst
-    if dst then hrp.CFrame = CFrame.new(vars.flashback_tp) end return dst or 0
+    end local dst = (hrp.Position - vars.flashback_tp).magnitude
+    if dst and dst >= max_dst then hrp.CFrame = CFrame.new(vars.flashback_tp) end return dst or 0
   end
 end
 
