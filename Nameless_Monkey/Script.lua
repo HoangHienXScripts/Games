@@ -36,6 +36,19 @@ function fox(n) return "HHxScripts - "..n end
 function new_cnt(n, t) if not vars.cons[n] then vars.cons[n] = rs.Heartbeat:Connect(t) end end
 function exit_cnt(n) if vars.cons[n] then for name, _ in next, vars.cons do if name == n then vars.cons[name]:Disconnect() vars.cons[name] = nil end end end end
 
+function color_based_on(val) val = val or 0
+  local out = {255, 255, 255}
+  if val > 0 and val <= 0.25 then
+    out = {0, 255, 0}
+  elseif val > 0.25 and val <= 0.5 then
+    out = {255, 255, 0}
+  elseif val > 0.5 and val <= 0.75 then
+    out = {200, 190, 0}
+  elseif val > 0.75 and val <= 1 then
+    out = {255, 0, 0}
+  end return out
+end
+
 vars.btns.main_label = ui.add_label(fox"Main")
 
 vars.tp = {
@@ -57,12 +70,14 @@ vars.btns.tp_troll = ui.add_button("Flashback Tp [OFF]", function()
   local btn, itp, prset = vars.btns.tp_troll, vars.tp.troll, "Flashback Tp [ST]"
   if utils and type(utils) == "table" and utils.tp_flashback and not itp then
     new_cnt("tp_flashback_trolling", function()
-      utils.tp_flashback(125)
+      local scale_x = utils.tp_flashback(125)
+      ui.show_progress(scale_x / 125, "String: "..tostring(scale_x), 0, color_based_on(scale_x / 125))
     end) ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
   else
     exit_cnt("tp_flashback_trolling")
     if utils and type(utils) == "table" and utils.clear_flashback then
       utils.clear_flashback()
+      ui.hide_progress()
     end ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
   end vars.tp.troll = not vars.tp.troll
 end)
