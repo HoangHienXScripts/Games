@@ -83,6 +83,15 @@ module.tp_prey = function()
   end
 end
 
+module.tp_hunter = function()
+  local hunter = rcv_nearby_usr("Body")
+  if hunter then local hrp, phrp = rcv_hrp(plr), rcv_hrp(hunter)
+    if hrp and phrp then
+      hrp.CFrame = phrp.CFrame * CFrame.new(0, 0, 4.5)
+    end
+  end
+end
+
 module.tp_objective = function()
   local obj = rcv_unfinished_object()
   if obj then local hrp, pos = rcv_hrp(plr), model_pos(obj)
@@ -120,6 +129,33 @@ module.silent_aim = function()
         rmt:FireServer({Kind = "Use", Origin = hrp.Position, Dir = dir})
       end
     end
+  end
+end
+
+vars.flashback_tp = nil
+vars.flashback_pnt = nil
+module.tp_flashback = function(max_dst)
+  local hrp, max_dst = rcv_hrp(plr), max_dst or 100
+  if hrp then if not vars.flashback_tp then vars.flashback_tp = hrp.Position
+      local pnt = Instance.new("Part", ws)
+      pnt.Name = "StayP_#"..tostring(math.random(1000, 9000))
+      pnt.Transparency = 0.25
+      pnt.Material = Enum.Material.Neon
+      pnt.Anchored = true
+      pnt.CanCollide = false
+      pnt.Color = Color3.new(0, 1, 1)
+      pnt.Size = Vector3.new(0.2, 0.2, 0.2)
+      pnt.Position = hrp.Position
+      vars.flashback_pnt = pnt
+    end local dst = (hrp.Position - vars.flashback_tp).magnitude >= max_dst
+    if dst then hrp.CFrame = CFrame.new(vars.flashback_tp) end
+  end
+end
+
+module.clear_flashback = function()
+  vars.flashback_tp = nil
+  if vars.flashback_pnt then
+    vars.flashback_pnt:Destroy()
   end
 end
 
