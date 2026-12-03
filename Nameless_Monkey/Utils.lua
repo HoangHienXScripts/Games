@@ -207,7 +207,8 @@ vars.auto_hiding = {
   local hunter = rcv_nearby_usr("Body")
   if hunter then local hrp, phrp = rcv_hrp(plr), rcv_hrp(hunter)
     if hrp and phrp then
-      local dst = (hrp.Position - phrp.Position).magnitude
+      if not vars.auto_hiding.is_hiding then fpnt.Position = hrp.Position end
+      local dst = (fpnt.Position - phrp.Position).magnitude
       if dst and dst <= 25 then
         if not vars.auto_hiding.is_hiding then vars.auto_hiding.is_hiding = true
           vars.auto_hiding.last_pos = hrp.Position
