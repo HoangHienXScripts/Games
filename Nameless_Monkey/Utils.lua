@@ -46,7 +46,6 @@ function rcv_nearby_usr(role)
       local dst = (model_pos(usr.Character) - model_pos(plr.Character)).magnitude
       if dst < t.m and is_role(usr.Character, role) then t.m = dst
         t.n = usr
-        break
       end
     end
   end return t.n
