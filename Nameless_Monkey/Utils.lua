@@ -9,6 +9,17 @@ vars = {}
 module = {}
 plr = plrs.LocalPlayer
 
+local fign = Instance.new("Folder", ws)
+fign.Name = "HHxScripts:Objects"
+local fpnt = Instance.new("Part", fign)
+fpnt.Name = "Current_Pos"
+fpnt.Anchored = true
+fpnt.CanCollide = false
+fpnt.Transparency = 1
+fpnt.Material = Enum.Material.Plastic
+fpnt.Position = Vector3.new(0, 9999, 0)
+fpnt.Size = Vector3.new(0.2, 0.2, 0.2)
+
 function atb(t, n) return t:GetAttribute(n) end
 function model_pos(t) return t:GetBoundingBox().Position end
 function rcv_hrp(t) return t and t.Character and t.Character:FindFirstChild("HumanoidRootPart") or t:FindFirstChild("HumanoidRootPart") end
