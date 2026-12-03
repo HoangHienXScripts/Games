@@ -198,8 +198,10 @@ module.toggle_hiding = function()
   if hrp then local itp = vars.currently_hide
     if not itp then fpnt.Position = hrp.Position
       task.wait(0.2) module.hiding()
+      ws.CurrentCamera.CameraSubject = fpnt
     else hrp.CFrame = CFrame.new(fpnt.Position)
       task.wait(0.2) fpnt.Position = Vector3.new(0, 9999, 0)
+      ws.CurrentCamera.CameraSubject = hrp.Parent:FindFirstChildWhichIsA("Humanoid")
     end vars.currently_hide = not vars.currently_hide
   end
 end
@@ -216,11 +218,13 @@ vars.auto_hiding = {
         if not vars.auto_hiding.is_hiding then vars.auto_hiding.is_hiding = true
           vars.auto_hiding.last_pos = hrp.Position
           task.wait(0.5) module.hiding()
+          ws.CurrentCamera.CameraSubject = fpnt
         end
       else
         if vars.auto_hiding.is_hiding and vars.auto_hiding.last_pos then
           vars.auto_hiding.is_hiding = false
           hrp.CFrame = CFrame.new(vars.auto_hiding.last_pos)
+          ws.CurrentCamera.CameraSubject = hrp.Parent:FindFirstChildWhichIsA("Humanoid")
         end
       end return dst or 0
     end
