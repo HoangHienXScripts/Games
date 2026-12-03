@@ -169,19 +169,10 @@ module.clear_flashback = function()
   end
 end
 
-vars.is_fixcam = false
-module.fixcam = function()
-  if not vars.is_fixcam then vars.is_fixcam = true
-    ws.CurrentCamera:remove() task.wait(0.1)
-    --repeat task.wait() until plr.Character ~= nil
-    ws.CurrentCamera.CameraSubject = plr.Character:FindFirstChildWhichIsA("Humanoid")
-    ws.CurrentCamera.CameraType = "Custom"
-    plr.CameraMinZoomDistance = 0.5
-    plr.CameraMaxZoomDistance = 400
-    plr.CameraMode = "Classic"
-    plr.Character.Head.Anchored = false
-    vars.is_fixcam = false
-  end
+module.fixcam = function(xval)
+  plr.CameraMinZoomDistance = xval
+  plr.CameraMaxZoomDistance = xval
+  plr.CameraMode = "Classic"
 end
 
 vars.hiding_spots = {
