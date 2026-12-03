@@ -19,7 +19,16 @@ s_aim.Text = "Shoot"
 s_aim.Font = Enum.Font.Code
 s_aim.Visible = false
 Instance.new("UICorner", s_aim).CornerRadius = UDim.new(1, 0)
+
+local s_hide = s_aim:Clone()
+s_hide.Parent = s_aim.Parent
+s_hide.Position = UDim2.new(0.675, 0, 0.5, 0)
+s_hide.Text = "Hide"
+
 s_aim.MouseButton1Click:Connect(utils.silent_aim)
+s_hide.MouseButton1Click:Connect(function()
+  s_hide.TextColor3 = Color3.new(table.unpack(({["false"] = {1, 1, 1}, ["true"] = {0, 1, 0}})[utils.toggle_hiding()] or {1, 1, 1}))
+end)
 
 local vars, idte
 vars = {
@@ -100,9 +109,11 @@ end)
 vars.silent_aim_ui = false
 vars.btns.silent_aim = ui.add_button("Silent Aim [OFF]", function()
   local btn, itp, prset = vars.btns.silent_aim, vars.silent_aim_ui, "Silent Aim [ST]"
-  if not itp then s_aim.Visible = true
+  if not itp then s_aim.Visible = not itp
+    s_hide.Visible = not itp
     ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
-  else s_aim.Visible = false
+  else s_aim.Visible = not itp
+    s_hide.Visible = not itp
     ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
   end vars.silent_aim_ui = not vars.silent_aim_ui
 end)
@@ -141,7 +152,18 @@ end)
 
 vars.btns.sc_label = ui.add_label(fox"Settings")
 
-vars.btns.fixcam = ui.add_button("Fix Cam", utils.fixcam)
+vars.fixcam_loop = false
+vars.btns.fixcam = ui.add_button("3RD-Person View [OFF]", function()
+  local btn, itp, prset = vars.btns.fixcam, vars.fixcam_loop, "3RD-Person View [ST]"
+  if utils and type(utils) == "table" and utils.fixcam and not itp then
+    new_cnt("third_person_view", function()
+      utils.fixcam(20)
+    end) ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
+  else
+    exit_cnt("third_person_view")
+    ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
+  end vars.fixcam_loop = not vars.fixcam_loop
+end)
 
 ui.ntfc("Executor: "..idte)
 ui.ntfc("Version: "..vars.version..", By HHxScripts")
