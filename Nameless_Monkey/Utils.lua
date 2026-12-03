@@ -192,6 +192,18 @@ vars.hiding_spots = {
   end
 end
 
+vars.currently_hide = false
+module.toggle_hiding = function()
+  local hrp = rcv_hrp(plr)
+  if hrp then local itp = vars.currently_hide
+    if not itp then fpnt.Position = hrp.Position
+      task.wait(0.2) module.hiding()
+    else hrp.CFrame = CFrame.new(fpnt.Position)
+      task.wait(0.2) fpnt.Position = Vector3.new(0, 9999, 0)
+    end vars.currently_hide = not vars.currently_hide
+  end
+end
+
 vars.auto_hiding = {
   is_hiding = false, last_pos = nil
 } module.auto_hiding = function()
