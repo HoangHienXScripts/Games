@@ -1,4 +1,4 @@
--- Nameless_Monkey Utils v0.1 --
+-- Untitled-Monkey Utils v0.05 --
 local ws, plrs, reps
 ws = game:GetService("Workspace")
 plrs = game:GetService("Players")
@@ -232,26 +232,5 @@ vars.auto_hiding = {
   end
 end
 
-module.weapons_ntf = function(...)
-  local cnts, fi = {}, ...
-  ws.ChildAdded:Connect(function(cx)
-    if cx and cx:IsA("Model") and cx.Name:lower():sub(1, 4) == "map_" then
-      local wps = cx:FindFirstChild("Weapons")
-      if wps then table.insert(cnts, wps.ChildAdded:Connect(function(acx)
-        fi(acx.Name.." has been added")
-      end)) end
-    end
-  end) ws.ChildRemoved:Connect(function(cx)
-    if cx and cx:IsA("Model") and cx.Name:lower():sub(1, 4) == "map_" then
-      if #cnts > 0 then fi("Map removed, cleared connections")
-        for idx = 1, #cnts do
-          cnts[idx]:Disconnect()
-          cnts[idx] = nil
-        end
-      end
-    end
-  end)
-end
-
-print("[HHxScripts: Utils loaded.]")
+print("[Untitled-Monkey Utils Loaded]")
 return module, vars
