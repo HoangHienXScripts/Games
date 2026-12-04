@@ -209,13 +209,13 @@ end
 
 vars.auto_hiding = {
   is_hiding = false, last_pos = nil
-} module.auto_hiding = function()
+} module.auto_hiding = function(dx_val)
   local hunter = rcv_nearby_usr("Body")
   if hunter then local hrp, phrp = rcv_hrp(plr), rcv_hrp(hunter)
     if hrp and phrp then
       if not vars.auto_hiding.is_hiding then fpnt.Position = hrp.Position end
       local dst = (fpnt.Position - phrp.Position).magnitude
-      if dst and dst <= 25 then
+      if dst and dst <= dx_val then
         if not vars.auto_hiding.is_hiding then vars.auto_hiding.is_hiding = true
           vars.auto_hiding.last_pos = hrp.Position
           task.wait(0.5) module.hiding()
