@@ -26,7 +26,14 @@ s_hide.Name = s_aim.Name:gsub("Aiming_Shoot", "Hiding")
 s_hide.Position = UDim2.new(0.675, 0, 0.5, 0)
 s_hide.Text = "Hide"
 
+local s_pick = s_aim:Clone()
+s_pick.Parent = s_aim.Parent
+s_pick.Name = s_aim.Name:gsub("Aiming_Shoot", "PickGun")
+s_pick.Position = UDim2.new(0.75, 0, 0.627, 0)
+s_pick.Text = "Gun"
+
 s_aim.MouseButton1Click:Connect(utils.silent_aim)
+s_pick.MouseButton1Click:Connect(utils.tp_gun)
 s_hide.MouseButton1Click:Connect(function()
   s_hide.TextColor3 = Color3.new(table.unpack(({["false"] = {1, 1, 1}, ["true"] = {0, 1, 0}})[utils.toggle_hiding()] or {1, 1, 1}))
 end)
@@ -113,9 +120,11 @@ vars.btns.silent_aim = ui.add_button("Silent Aim [OFF]", function()
   local btn, itp, prset = vars.btns.silent_aim, vars.silent_aim_ui, "Silent Aim [ST]"
   if not itp then s_aim.Visible = not itp
     s_hide.Visible = not itp
+    s_pick.Visible = not itp
     ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
   else s_aim.Visible = not itp
     s_hide.Visible = not itp
+    s_pick.Visible = not itp
     ui.btn.new_text(btn, prset:gsub("ST", "OFF"), {1, 1, 1})
   end vars.silent_aim_ui = not vars.silent_aim_ui
 end)
