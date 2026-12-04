@@ -5,6 +5,7 @@ utils = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScr
 rs = game:GetService("RunService")
 
 repeat task.wait() until game:IsLoaded() or _G.skipLoad
+utils.weapons_ntf(ui.ntfc)
 
 local s_aim = Instance.new("TextButton", ui.scroll.Parent)
 s_aim.Name = "Silent:Aiming_Shoot_#"..tostring(math.random(1000, 9000))
@@ -22,6 +23,7 @@ Instance.new("UICorner", s_aim).CornerRadius = UDim.new(1, 0)
 
 local s_hide = s_aim:Clone()
 s_hide.Parent = s_aim.Parent
+s_hide.Name = s_aim.Name:gsub("Aiming_Shoot", "Hiding")
 s_hide.Position = UDim2.new(0.675, 0, 0.5, 0)
 s_hide.Text = "Hide"
 
