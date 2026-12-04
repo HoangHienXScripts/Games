@@ -1,11 +1,10 @@
--- Nameless_Monkey Script --
+-- Untitled-Monkey Script --
 local ui, utils, rs
 ui = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScripts/Modules/refs/heads/main/btns_list.lua"))()
 utils = loadstring(game:HttpGet("https://raw.githubusercontent.com/HoangHienXScripts/Games/refs/heads/main/Nameless_Monkey/Utils.lua"))()
 rs = game:GetService("RunService")
 
 repeat task.wait() until game:IsLoaded() or _G.skipLoad
-utils.weapons_ntf(ui.ntfc)
 
 local s_aim = Instance.new("TextButton", ui.scroll.Parent)
 s_aim.Name = "Silent:Aiming_Shoot_#"..tostring(math.random(1000, 9000))
