@@ -92,12 +92,13 @@ vars.btns.tp_troll = ui.add_button("Flashback Tp [OFF]", function()
 end)
 
 vars.tp.auto_hide = false
+vars.tp.auto_hide_dct_range = 35
 vars.btns.auto_hide = ui.add_button("Auto Hiding [OFF]", function()
   local btn, itp, prset = vars.btns.auto_hide, vars.tp.auto_hide, "Auto Hiding [ST]"
   if utils and type(utils) == "table" and utils.auto_hiding and not itp then
     new_cnt("auto_hiding_spt", function()
-      local scale_x = utils.auto_hiding()
-      ui.show_progress(25 / scale_x, "Hunter: "..tostring(math.floor(scale_x)), 0, color_based_on(25 / scale_x))
+      local scale_x = utils.auto_hiding(vars.tp.auto_hide_dct_range)
+      ui.show_progress(vars.tp.auto_hide_dct_range / scale_x, "Hunter: "..tostring(math.floor(scale_x)), 0, color_based_on(vars.tp.auto_hide_dct_range / scale_x))
     end) ui.btn.new_text(btn, prset:gsub("ST", "ON"), {0, 1, 0})
   else
     exit_cnt("auto_hiding_spt")
