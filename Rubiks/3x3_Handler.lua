@@ -1,22 +1,21 @@
-local cube, side, color, module, vars = {}, {
-  "left", "right", "up", "down", "front", "back"
-}, {
-  "green", "blue", "white", "yellow", "red", "orange"
-}, {}, {current = nil}
-
-for i = 1, #side do
-  cube[side[i]] = {}
-end for i = 1, #side do
-  for x = 1, #color do
-    table.insert(cube[side[i]], color[i])
-  end
-end
+-- Fun_MiniGame: Rubik Cube 3x3 --
+local module, vars = {}, {current = nil}
 
 function replace(p, s)
   if vars.current and p and s and type(vars.current) == "table" and type(p) == "number" and type(s) == "table" then
     table.remove(vars.current, p)
     table.insert(vars.current, p, s[p])
   end
+end
+
+module.new = function()
+  local cube, side, color = {}, {
+    "left", "right", "up", "down", "front", "back"
+  }, {
+    "green", "blue", "white", "yellow", "red", "orange"
+  } for i = 1, #side do cube[side[i]] = {} end
+  for i = 1, #side do for x = 1, 9 do table.insert(cube[side[i]], color[i]) end
+  end return cube
 end
 
 module.turn = function(t, s)
@@ -89,4 +88,5 @@ module.render = function(obj)
   print(obj.Name)
 end
 
+print("[Fun_MiniGame: Rubik Cube 3x3]\n[Loaded... by HHxScripts.]")
 return module
