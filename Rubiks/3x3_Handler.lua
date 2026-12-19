@@ -1,8 +1,8 @@
-local cube, side, color = {}, {
+local cube, side, color, module, vars = {}, {
   "left", "right", "up", "down", "front", "back"
 }, {
   "green", "blue", "white", "yellow", "red", "orange"
-}
+}, {}, {current = nil}
 
 for i = 1, #side do
   cube[side[i]] = {}
@@ -12,4 +12,27 @@ end for i = 1, #side do
   end
 end
 
-return cube
+function replace(p, s)
+  if vars.current and p and s and type(vars.current) == "table" and type(p) == "number" and type(s) == "string" then
+    table.remove(vars.current, p)
+    table.insert(vars.current, p, s)
+  end
+end
+
+module.turn = function(t, s)
+  if t and s and type(t) == "table" and type(s) == "string" then
+    if s == "l" then
+      vars.current = t.front replace(1, t.up[1]) replace(4, t.up[4]) replace(7, t.up[7])
+      vars.current = t.up replace(1, t.back[1]) replace(4, t.back[4]) replace(7, t.back[7])
+      vars.current = t.back replace(1, t.down[1]) replace(4, t.down[4]) replace(7, t.down[7])
+      vars.current = t.down replace(1, t.front[1]) replace(4, t.front[4]) replace(7, t.front[7])
+    elseif s == "l'" then
+      vars.current = t.front replace(1, t.down[1]) replace(4, t.down[4]) replace(7, t.down[7])
+      vars.current = t.up replace(1, t.front[1]) replace(4, t.front[4]) replace(7, t.front[7])
+      vars.current = t.back replace(1, t.up[1]) replace(4, t.up[4]) replace(7, t.up[7])
+      vars.current = t.down replace(1, t.back[1]) replace(4, t.back[4]) replace(7, t.back[7])
+    end
+  end
+end
+
+return module
