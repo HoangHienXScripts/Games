@@ -81,8 +81,12 @@ module.turn = function(t, s)
       vars.current = t.right replace(1, t.up) replace(2, t.up) replace(3, t.up)
       vars.current = t.down replace(1, t.right) replace(2, t.right) replace(3, t.right)
       vars.current = t.left replace(1, t.down) replace(2, t.down) replace(3, t.down)
-    end
+    end return t
   end
+end
+
+module.render = function(obj)
+  print(obj.Name)
 end
 
 return module
