@@ -5,7 +5,11 @@ local cube, side, color = {}, {
 }
 
 for i = 1, #side do
-  for i = 1, #color do
-    cube[side[i]] = 
+  cube[side[i]] = {}
+end for i = 1, #side do
+  for x = 1, #color do
+    table.insert(cube[side[i]], color[i])
   end
 end
+
+return cube
