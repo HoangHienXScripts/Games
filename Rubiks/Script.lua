@@ -21,8 +21,8 @@ ui.add_button("UR2", function()
   call(utils.turn, "ur2")
 end)
 
-ui.add_button("ULF", function()
-  call(utils.turn, "ulf")
+ui.add_button("UFL", function()
+  call(utils.turn, "ufl")
 end)
 
 ui.add_label("HHxScripts - End")
